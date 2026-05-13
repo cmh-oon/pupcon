@@ -1,0 +1,21 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: light;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  -webkit-tap-highlight-color: transparent;
+  -webkit-font-smoothing: antialiased;
+  background-color: #f9fafb; /* TDS grey50 */
+  color: #191f28; /* TDS grey900 */
+}
+
+button {
+  font-family: inherit;
+}

@@ -1,0 +1,14 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": "nextjs",
+  "crons": [
+    {
+      "path": "/api/cron/close-contest",
+      "schedule": "0 11 * * *"
+    },
+    {
+      "path": "/api/cron/start-contest",
+      "schedule": "0 15 * * *"
+    }
+  ]
+}

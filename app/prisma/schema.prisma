@@ -1,0 +1,90 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model Contest {
+  id         String      @id @default(cuid())
+  theme      String
+  themeEmoji String      @default("🐶")
+  startAt    DateTime
+  endAt      DateTime
+  isActive   Boolean     @default(true)
+  type       ContestType @default(DAILY)
+
+  entries   Entry[]
+  reward    Reward?
+  createdAt DateTime @default(now())
+}
+
+model Reward {
+  id        String  @id @default(cuid())
+  contestId String  @unique
+  contest   Contest @relation(fields: [contestId], references: [id])
+
+  winnerId  String
+  entryId   String
+  voteCount Int
+
+  prize     String
+  status    RewardStatus @default(PENDING)
+  sentAt    DateTime?
+  claimedAt DateTime?
+  notes     String?
+
+  createdAt DateTime @default(now())
+
+  @@index([status])
+  @@index([winnerId])
+}
+
+enum RewardStatus {
+  PENDING
+  SENT
+  CLAIMED
+}
+
+model Entry {
+  id        String   @id @default(cuid())
+  contestId String
+  contest   Contest  @relation(fields: [contestId], references: [id])
+
+  userId    String
+  photoUrl  String
+  caption   String?
+  voteCount Int      @default(0)
+  rank      Int?
+
+  votes     Vote[]
+  createdAt DateTime @default(now())
+
+  @@unique([contestId, userId])
+}
+
+model Vote {
+  id      String @id @default(cuid())
+  entryId String
+  entry   Entry  @relation(fields: [entryId], references: [id])
+  voterId String
+
+  createdAt DateTime @default(now())
+
+  @@unique([entryId, voterId])
+}
+
+model AdEvent {
+  id        String   @id @default(cuid())
+  userId    String
+  eventType String
+  adSlot    String
+  createdAt DateTime @default(now())
+}
+
+enum ContestType {
+  DAILY
+  WEEKLY
+}
